@@ -5,6 +5,7 @@
 
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
+../Core/Src/Command_parser.c \
 ../Core/Src/Increase_Save.c \
 ../Core/Src/Mode.c \
 ../Core/Src/Traffic_Jam.c \
@@ -21,6 +22,7 @@ C_SRCS += \
 ../Core/Src/system_stm32f1xx.c 
 
 OBJS += \
+./Core/Src/Command_parser.o \
 ./Core/Src/Increase_Save.o \
 ./Core/Src/Mode.o \
 ./Core/Src/Traffic_Jam.o \
@@ -37,6 +39,7 @@ OBJS += \
 ./Core/Src/system_stm32f1xx.o 
 
 C_DEPS += \
+./Core/Src/Command_parser.d \
 ./Core/Src/Increase_Save.d \
 ./Core/Src/Mode.d \
 ./Core/Src/Traffic_Jam.d \

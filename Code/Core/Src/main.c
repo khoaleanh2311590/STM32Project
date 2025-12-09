@@ -24,6 +24,7 @@
 #include "fsm_traffic.h"
 #include "Mode.h"
 #include "global.h"
+#include "Command_parser.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -71,6 +72,19 @@ static void MX_TIM2_Init(void);
   * @brief  The application entry point.
   * @retval int
   */
+uint8_t temp = 0;
+uint8_t index_buffer=0;
+uint8_t buffer[MAX_BUFFER_SIZE];
+uint8_t buffer_flag=0;
+void HAL_UART_RxCpltCallback (UART_HandleTypeDef *huart) {
+    if (huart->Instance == USART2) {
+    	buffer[index_buffer++]=temp;
+    	if(index_buffer >=30) index_buffer=0;
+    	buffer_flag=1;
+        HAL_UART_Transmit(&huart2, &temp, 1, 50);
+        HAL_UART_Receive_IT(&huart2, &temp, 1);
+    }
+}
 int main(void)
 {
   /* USER CODE BEGIN 1 */
@@ -99,6 +113,7 @@ int main(void)
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   HAL_TIM_Base_Start_IT(&htim2);
+  HAL_UART_Receive_IT (& huart2 , & temp , 1) ;
   /* USER CODE END 2 */
   status1 = INIT;
   status2 = INIT;
@@ -314,8 +329,8 @@ void Error_Handler(void)
 void HAL_TIM_PeriodElapsedCallback ( TIM_HandleTypeDef * htim )
 {
 
-timerRun();
-getKeyInput();
+	timerRun();
+	getKeyInput();
 
  }
 #ifdef  USE_FULL_ASSERT

@@ -1,3 +1,4 @@
+"./Core/Src/Command_parser.o"
 "./Core/Src/Increase_Save.o"
 "./Core/Src/Mode.o"
 "./Core/Src/Traffic_Jam.o"
