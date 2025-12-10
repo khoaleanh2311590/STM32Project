@@ -24,6 +24,8 @@
 #include "fsm_traffic.h"
 #include "Mode.h"
 #include "global.h"
+#include "i2c-lcd.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -100,6 +102,10 @@ int main(void)
   MX_USART2_UART_Init();
   MX_TIM2_Init();
   MX_I2C1_Init();
+  HAL_Delay(50);
+  lcd_init();
+
+
   /* USER CODE BEGIN 2 */
   HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
@@ -290,17 +296,7 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOC_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(PED_BUZZER_GPIO_Port, PED_BUZZER_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, Traffic_2_A_Pin|Traffic_1_B_Pin|Traffic_2_B_Pin|Traffic_1_A_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pin : PED_BUZZER_Pin */
-  GPIO_InitStruct.Pin = PED_BUZZER_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(PED_BUZZER_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : Traffic_2_A_Pin Traffic_1_B_Pin Traffic_2_B_Pin Traffic_1_A_Pin */
   GPIO_InitStruct.Pin = Traffic_2_A_Pin|Traffic_1_B_Pin|Traffic_2_B_Pin|Traffic_1_A_Pin;
@@ -347,13 +343,7 @@ void Error_Handler(void)
   }
   /* USER CODE END Error_Handler_Debug */
 }
-void HAL_TIM_PeriodElapsedCallback ( TIM_HandleTypeDef * htim )
-{
 
-timerRun();
-getKeyInput();
-
- }
 #ifdef  USE_FULL_ASSERT
 /**
   * @brief  Reports the name of the source file and the source line number

@@ -25,7 +25,7 @@ void fsm_traffic_run_1(){
 	case AUTO_RED:
 		red1_on();
 		if(isTimerExpired(6)==1){
-
+			lcd_send_7seg(counterRED1);
 		}
 		if(isTimerExpired(2)==1)
 		{
@@ -41,7 +41,7 @@ void fsm_traffic_run_1(){
 	case AUTO_GREEN:
 		green1_on();
 		if(isTimerExpired(6)==1){
-
+			lcd_send_7seg(counterGREEN1);
 		}
 		if(isTimerExpired(2)==1)
 		{
@@ -57,7 +57,7 @@ void fsm_traffic_run_1(){
 	case AUTO_YELLOW:
 		yellow1_on();
 		if(isTimerExpired(6)==1){
-
+			lcd_send_7seg(counterYELLOW1);
 		}
 		if(isTimerExpired(2)==1)
 		{

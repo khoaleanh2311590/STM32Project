@@ -5,6 +5,7 @@
  *      Author: acer
  */
 #include "Mode.h"
+#include "i2c-lcd.h"
 int INIT_RED;
 int INIT_GREEN;
 int INIT_YELLOW;
@@ -42,13 +43,13 @@ void fsm_Mode_Run(){
 		}
 		IncreaseCounter(&defaultRED,&Display_Red);
 		if(isTimerExpired(5)==1){
-		    //uart_lcd_send_7seg(Display_Red);
+		    lcd_send_7seg(Display_Red);
 			setTimer(5,1000);
 		}
 		if(isButtonPressed(0)==1)
 		{
 			mode=YELLOW_MODE;
-			//uart_lcd_send_mode("Yellow Setup");
+			lcd_send_mode("Yellow Setup");
 			setTimer(3, 250);
 			setTimer(5,1000);
 			clearAllLed();
@@ -61,7 +62,7 @@ void fsm_Mode_Run(){
 		}
 		IncreaseCounter(&defaultYELLOW,&Display_Yellow);
 		if(isTimerExpired(5)==1){
-			//uart_lcd_send_7seg(Display_Yellow);
+			lcd_send_7seg(Display_Yellow);
 			setTimer(5,1000);
 		}
 		if(isButtonPressed(0)==1)

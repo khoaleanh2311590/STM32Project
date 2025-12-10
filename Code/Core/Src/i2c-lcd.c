@@ -65,6 +65,11 @@ void lcd_init(void)
     lcd_send_cmd(0x06);
     lcd_clear();
 }
+void lcd_put_cur(uint8_t row, uint8_t col)
+{
+    lcd_goto_XY(row, col);
+}
+
 
 /* =========================== */
 /*   HÀM BẠN TỰ ĐỊNH NGHĨA     */
@@ -100,3 +105,4 @@ void lcd_send_traffic_jam(int countPerSec)
     lcd_clear();
     lcd_send_string(buf);
 }
+

@@ -6,7 +6,6 @@
 extern I2C_HandleTypeDef hi2c1;
 
 #define LCD_ADDR (0x27 << 1)
-
 void lcd_init(void);
 void lcd_send_cmd(char cmd);
 void lcd_send_data(char data);
@@ -17,5 +16,5 @@ void lcd_send_line(char *str);
 void lcd_send_7seg(int value);
 void lcd_send_mode(char *modeName);
 void lcd_send_traffic_jam(int countPerSec);
-
+void lcd_put_cur(uint8_t row, uint8_t col);
 #endif
