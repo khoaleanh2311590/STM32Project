@@ -14,6 +14,7 @@ int Display_Yellow;
 void fsm_Mode_Run(){
 	switch(mode){
 	case INIT_MODE:
+		lcd_send_mode("Traffic");
 		mode = TRAFFIC_MODE;
 		break;
 	case TRAFFIC_MODE:
@@ -22,7 +23,8 @@ void fsm_Mode_Run(){
 		if(isButtonPressed(0)==1){
 			mode=RED_MODE;
 			setTimer(3,250);
-			setTimer(5,25);
+			setTimer(5,1000);
+			lcd_send_mode("Red Setup");
 			clearAllLed();
 		}
 		if(isButtonPressed(1)==1){
@@ -40,13 +42,15 @@ void fsm_Mode_Run(){
 		}
 		IncreaseCounter(&defaultRED,&Display_Red);
 		if(isTimerExpired(5)==1){
-			setTimer(5,25);
+		    //uart_lcd_send_7seg(Display_Red);
+			setTimer(5,1000);
 		}
 		if(isButtonPressed(0)==1)
 		{
 			mode=YELLOW_MODE;
+			//uart_lcd_send_mode("Yellow Setup");
 			setTimer(3, 250);
-			setTimer(5,25);
+			setTimer(5,1000);
 			clearAllLed();
 		}
 		break;
@@ -57,8 +61,8 @@ void fsm_Mode_Run(){
 		}
 		IncreaseCounter(&defaultYELLOW,&Display_Yellow);
 		if(isTimerExpired(5)==1){
-
-			setTimer(5,25);
+			//uart_lcd_send_7seg(Display_Yellow);
+			setTimer(5,1000);
 		}
 		if(isButtonPressed(0)==1)
 		{
