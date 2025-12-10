@@ -102,7 +102,6 @@ int main(void)
   MX_USART2_UART_Init();
   MX_TIM2_Init();
   MX_I2C1_Init();
-  HAL_Delay(50);
   lcd_init();
 
 
@@ -343,6 +342,13 @@ void Error_Handler(void)
   }
   /* USER CODE END Error_Handler_Debug */
 }
+void HAL_TIM_PeriodElapsedCallback ( TIM_HandleTypeDef * htim )
+{
+
+timerRun();
+getKeyInput();
+
+ }
 
 #ifdef  USE_FULL_ASSERT
 /**

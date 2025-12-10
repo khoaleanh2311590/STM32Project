@@ -24,7 +24,7 @@ void fsm_Mode_Run(){
 		if(isButtonPressed(0)==1){
 			mode=RED_MODE;
 			setTimer(3,250);
-			setTimer(5,1000);
+			setTimer(5,250);
 			lcd_send_mode("Red Setup");
 			clearAllLed();
 		}
@@ -44,14 +44,14 @@ void fsm_Mode_Run(){
 		IncreaseCounter(&defaultRED,&Display_Red);
 		if(isTimerExpired(5)==1){
 		    lcd_send_7seg(Display_Red);
-			setTimer(5,1000);
+			setTimer(5,250);
 		}
 		if(isButtonPressed(0)==1)
 		{
 			mode=YELLOW_MODE;
 			lcd_send_mode("Yellow Setup");
 			setTimer(3, 250);
-			setTimer(5,1000);
+			setTimer(5,250);
 			clearAllLed();
 		}
 		break;
@@ -63,13 +63,13 @@ void fsm_Mode_Run(){
 		IncreaseCounter(&defaultYELLOW,&Display_Yellow);
 		if(isTimerExpired(5)==1){
 			lcd_send_7seg(Display_Yellow);
-			setTimer(5,1000);
+			setTimer(5,250);
 		}
 		if(isButtonPressed(0)==1)
 		{
 			mode=GREEN_MODE;
 			setTimer(3, 250);
-			setTimer(5,25);
+			setTimer(5,250);
 			clearAllLed();
 		}
 		break;
@@ -80,8 +80,8 @@ void fsm_Mode_Run(){
 		}
 		IncreaseCounter(&defaultGREEN, &Display_Green);
 		if(isTimerExpired(5)==1){
-
-			setTimer(5,25);
+			lcd_send_7seg(Display_Green);
+			setTimer(5,250);
 		}
 		if(isButtonPressed(0)==1)
 		{

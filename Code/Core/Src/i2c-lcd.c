@@ -2,6 +2,8 @@
 #include "string.h"
 #include "stdio.h"
 
+#define LCD_ADDR (0x27 << 1)    // == 0x27 << 1
+
 static void lcd_write(uint8_t data)
 {
     HAL_I2C_Master_Transmit(&hi2c1, LCD_ADDR, &data, 1, 10);
@@ -20,6 +22,8 @@ static void lcd_send(uint8_t value, uint8_t mode)
     lcd_write(low | 0x04);
     lcd_write(low & ~0x04);
 }
+
+// ========================= BASIC COMMANDS =========================
 
 void lcd_send_cmd(char cmd)
 {
@@ -50,6 +54,13 @@ void lcd_send_string(char *str)
     }
 }
 
+void lcd_put_cur(uint8_t row, uint8_t col)
+{
+    lcd_goto_XY(row, col);
+}
+
+// ========================= INITIALIZE LCD =========================
+
 void lcd_init(void)
 {
     HAL_Delay(50);
@@ -58,27 +69,20 @@ void lcd_init(void)
     lcd_send_cmd(0x30);
     HAL_Delay(1);
     lcd_send_cmd(0x30);
-    lcd_send_cmd(0x20);
 
-    lcd_send_cmd(0x28);
-    lcd_send_cmd(0x0C);
-    lcd_send_cmd(0x06);
+    lcd_send_cmd(0x20); // 4-bit mode
+    lcd_send_cmd(0x28); // 2 line
+    lcd_send_cmd(0x0C); // display ON
+    lcd_send_cmd(0x06); // entry mode
     lcd_clear();
 }
-void lcd_put_cur(uint8_t row, uint8_t col)
-{
-    lcd_goto_XY(row, col);
-}
 
-
-/* =========================== */
-/*   HÀM BẠN TỰ ĐỊNH NGHĨA     */
-/* =========================== */
+// ========================= CUSTOM API (THEO MODE.C CỦA BẠN) =========================
 
 void lcd_send_line(char *str)
 {
     lcd_clear();
-    lcd_goto_XY(0,0);
+    lcd_put_cur(0,0);
     lcd_send_string(str);
 }
 
@@ -105,4 +109,3 @@ void lcd_send_traffic_jam(int countPerSec)
     lcd_clear();
     lcd_send_string(buf);
 }
-

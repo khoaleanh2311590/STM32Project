@@ -12,8 +12,13 @@
 extern int defaultRED;
 extern int defaultGREEN;
 extern int defaultYELLOW;
+extern int counterRED1;
+extern int counterRED2;
+extern int counterYELLOW1;
+extern int counterYELLOW2;
+extern int counterGREEN1;
+extern int counterGREEN2;
 void fsm_traffic_run_1();
 void fsm_traffic_run_2();
-
 
 #endif /* INC_FSM_TRAFFIC_H_ */
