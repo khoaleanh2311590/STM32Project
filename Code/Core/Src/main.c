@@ -25,6 +25,7 @@
 #include "Mode.h"
 #include "global.h"
 #include "i2c-lcd.h"
+#include "scheduler.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -103,6 +104,7 @@ int main(void)
   MX_TIM2_Init();
   MX_I2C1_Init();
   lcd_init();
+  SCH_Init();
 
 
   /* USER CODE BEGIN 2 */
@@ -118,12 +120,15 @@ int main(void)
   INIT_RED=defaultRED;
   INIT_GREEN=defaultGREEN;
   INIT_YELLOW=defaultYELLOW;
-  Display_Red=defaultRED;
-  Display_Green=defaultGREEN;
-  Display_Yellow=defaultYELLOW;
+
+  SCH_Add_Task(fsm_Mode_Run, 0, 10);
+  SCH_Add_Task(getKeyInput, 10, 10);
+  SCH_Add_Task(timerRun, 0, 10);
+
   while (1)
   {
-	  fsm_Mode_Run();
+	  //fsm_Mode_Run();
+	  SCH_Dispatch_Tasks();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -345,9 +350,7 @@ void Error_Handler(void)
 void HAL_TIM_PeriodElapsedCallback ( TIM_HandleTypeDef * htim )
 {
 
-timerRun();
-getKeyInput();
-
+SCH_Update();
  }
 
 #ifdef  USE_FULL_ASSERT

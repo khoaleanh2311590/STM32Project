@@ -27,13 +27,13 @@ void fsm_Mode_Run(){
 			setTimer(5,250);
 			lcd_send_mode("Red Setup");
 			clearAllLed();
+			Display_Red=defaultRED;
 		}
 		if(isButtonPressed(1)==1){
 			mode=TRAFFIC_JAM;
 			phase=RED_GREEN;
 			setTimer(7, 250);
 			clearAllLed();
-
 		}
 		break;
 	case RED_MODE:
@@ -43,7 +43,7 @@ void fsm_Mode_Run(){
 		}
 		IncreaseCounter(&defaultRED,&Display_Red);
 		if(isTimerExpired(5)==1){
-		    lcd_send_7seg(Display_Red);
+		    lcd_send_7seg(Display_Red/1000);
 			setTimer(5,250);
 		}
 		if(isButtonPressed(0)==1)
@@ -53,6 +53,7 @@ void fsm_Mode_Run(){
 			setTimer(3, 250);
 			setTimer(5,250);
 			clearAllLed();
+			Display_Yellow=defaultYELLOW;
 		}
 		break;
 	case YELLOW_MODE:
@@ -62,7 +63,7 @@ void fsm_Mode_Run(){
 		}
 		IncreaseCounter(&defaultYELLOW,&Display_Yellow);
 		if(isTimerExpired(5)==1){
-			lcd_send_7seg(Display_Yellow);
+			lcd_send_7seg(Display_Yellow/1000);
 			setTimer(5,250);
 		}
 		if(isButtonPressed(0)==1)
@@ -71,6 +72,7 @@ void fsm_Mode_Run(){
 			setTimer(3, 250);
 			setTimer(5,250);
 			clearAllLed();
+			Display_Green=defaultGREEN;
 		}
 		break;
 	case GREEN_MODE:
@@ -80,7 +82,7 @@ void fsm_Mode_Run(){
 		}
 		IncreaseCounter(&defaultGREEN, &Display_Green);
 		if(isTimerExpired(5)==1){
-			lcd_send_7seg(Display_Green);
+			lcd_send_7seg(Display_Green/1000);
 			setTimer(5,250);
 		}
 		if(isButtonPressed(0)==1)

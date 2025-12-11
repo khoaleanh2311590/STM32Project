@@ -14,6 +14,7 @@ C_SRCS += \
 ../Core/Src/global.c \
 ../Core/Src/i2c-lcd.c \
 ../Core/Src/main.c \
+../Core/Src/scheduler.c \
 ../Core/Src/software_timer.c \
 ../Core/Src/stm32f1xx_hal_msp.c \
 ../Core/Src/stm32f1xx_it.c \
@@ -31,6 +32,7 @@ OBJS += \
 ./Core/Src/global.o \
 ./Core/Src/i2c-lcd.o \
 ./Core/Src/main.o \
+./Core/Src/scheduler.o \
 ./Core/Src/software_timer.o \
 ./Core/Src/stm32f1xx_hal_msp.o \
 ./Core/Src/stm32f1xx_it.o \
@@ -48,6 +50,7 @@ C_DEPS += \
 ./Core/Src/global.d \
 ./Core/Src/i2c-lcd.d \
 ./Core/Src/main.d \
+./Core/Src/scheduler.d \
 ./Core/Src/software_timer.d \
 ./Core/Src/stm32f1xx_hal_msp.d \
 ./Core/Src/stm32f1xx_it.d \

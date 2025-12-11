@@ -2,7 +2,6 @@
 #include "Mode.h"
 #include "fsm_traffic.h"
 
-int counterSave = 0;
 
 void IncreaseCounter(int *num, int *display_value){
     if(isButtonPressed(1)==1){
