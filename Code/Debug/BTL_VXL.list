@@ -2764,8 +2764,8 @@ SCH_Update();
 	...
 
 08001308 <SCH_Init>:
+static uint8_t g_current_tick_index = 0;
 
-// 1. THÊM BIẾN TOÀN CỤC (đã khai báo extern ở .h)
 unsigned char Error_code_G;
 
 void SCH_Init()
@@ -2792,8 +2792,7 @@ void SCH_Init()
  8001328:	ddf4      	ble.n	8001314 <SCH_Init+0xc>
 	}
 
-	// Tạo danh sách các task rảnh (free tasks list)
-	g_free_tasks_list = &g_task_pool[0];
+	g_free_tasks_list = &g_task_pool[0];	// Tạo danh sách các task rảnh (free tasks list)
  800132a:	4b15      	ldr	r3, [pc, #84]	; (8001380 <SCH_Init+0x78>)
  800132c:	4a15      	ldr	r2, [pc, #84]	; (8001384 <SCH_Init+0x7c>)
  800132e:	601a      	str	r2, [r3, #0]
@@ -2850,14 +2849,12 @@ void SCH_Init()
 
 0800138c <SCH_Update>:
 
-// Hàm SCH_Update (O(1))
 void SCH_Update()
 {
  800138c:	b480      	push	{r7}
  800138e:	b085      	sub	sp, #20
  8001390:	af00      	add	r7, sp, #0
-	// 1. Dịch chuyển "bánh xe"
-	g_current_tick_index = (g_current_tick_index + 1) % WHEEL_SIZE;
+	g_current_tick_index = (g_current_tick_index + 1) % WHEEL_SIZE; //dịch chuyển task
  8001392:	4b25      	ldr	r3, [pc, #148]	; (8001428 <SCH_Update+0x9c>)
  8001394:	781b      	ldrb	r3, [r3, #0]
  8001396:	3301      	adds	r3, #1
@@ -2870,8 +2867,7 @@ void SCH_Update()
  80013a4:	4b20      	ldr	r3, [pc, #128]	; (8001428 <SCH_Update+0x9c>)
  80013a6:	701a      	strb	r2, [r3, #0]
 
-	// 2. Lấy danh sách các task đã hết hạn ở tick này
-	sTask* expired_tasks_list = g_timer_wheel[g_current_tick_index];
+	sTask* expired_tasks_list = g_timer_wheel[g_current_tick_index]; // Lấy danh sách các task đã hết hạn ở tick này
  80013a8:	4b1f      	ldr	r3, [pc, #124]	; (8001428 <SCH_Update+0x9c>)
  80013aa:	781b      	ldrb	r3, [r3, #0]
  80013ac:	461a      	mov	r2, r3
@@ -2886,8 +2882,7 @@ void SCH_Update()
  80013be:	2200      	movs	r2, #0
  80013c0:	f843 2021 	str.w	r2, [r3, r1, lsl #2]
 
-	// 3. Xử lý các task đã hết hạn
-	while (expired_tasks_list != NULL)
+	while (expired_tasks_list != NULL) //Task hết hạn
  80013c4:	e027      	b.n	8001416 <SCH_Update+0x8a>
 	{
 		sTask* current_task = expired_tasks_list;
@@ -2898,7 +2893,6 @@ void SCH_Update()
  80013cc:	695b      	ldr	r3, [r3, #20]
  80013ce:	60fb      	str	r3, [r7, #12]
 
-		// 3a. Bật cờ RunMe
 		current_task->RunMe = 1;
  80013d0:	68bb      	ldr	r3, [r7, #8]
  80013d2:	2201      	movs	r2, #1
@@ -2910,8 +2904,7 @@ void SCH_Update()
  80013da:	2b00      	cmp	r3, #0
  80013dc:	d014      	beq.n	8001408 <SCH_Update+0x7c>
 		{
-			// 3b. Nếu là task periodic, add lại vào bánh xe
-			uint32_t new_delay_ticks = current_task->Period;
+			uint32_t new_delay_ticks = current_task->Period;//  task periodic, add lại vào bánh xe
  80013de:	68bb      	ldr	r3, [r7, #8]
  80013e0:	689b      	ldr	r3, [r3, #8]
  80013e2:	607b      	str	r3, [r7, #4]
@@ -2938,8 +2931,7 @@ void SCH_Update()
 		}
 		else
 		{
-			// 3c. Nếu là one-shot, trả task về free list
-			current_task->pNext = g_free_tasks_list;
+			current_task->pNext = g_free_tasks_list; // One shot thì trả về
  8001408:	4b09      	ldr	r3, [pc, #36]	; (8001430 <SCH_Update+0xa4>)
  800140a:	681a      	ldr	r2, [r3, #0]
  800140c:	68bb      	ldr	r3, [r7, #8]
@@ -2948,7 +2940,7 @@ void SCH_Update()
  8001410:	4a07      	ldr	r2, [pc, #28]	; (8001430 <SCH_Update+0xa4>)
  8001412:	68bb      	ldr	r3, [r7, #8]
  8001414:	6013      	str	r3, [r2, #0]
-	while (expired_tasks_list != NULL)
+	while (expired_tasks_list != NULL) //Task hết hạn
  8001416:	68fb      	ldr	r3, [r7, #12]
  8001418:	2b00      	cmp	r3, #0
  800141a:	d1d4      	bne.n	80013c6 <SCH_Update+0x3a>
@@ -2967,7 +2959,6 @@ void SCH_Update()
 
 08001434 <SCH_Add_Task>:
 
-// 2. SỬA HÀM ADD_TASK ĐỂ NHẬN MS VÀ CHUYỂN SANG TICKS
 unsigned char SCH_Add_Task(void (*pFunction)(), unsigned int DELAY_MS, unsigned int PERIOD_MS)
 {
  8001434:	b480      	push	{r7}
@@ -2976,8 +2967,8 @@ unsigned char SCH_Add_Task(void (*pFunction)(), unsigned int DELAY_MS, unsigned 
  800143a:	60f8      	str	r0, [r7, #12]
  800143c:	60b9      	str	r1, [r7, #8]
  800143e:	607a      	str	r2, [r7, #4]
-	// 1. Lấy 1 task rảnh từ free list (O(1))
-	if (g_free_tasks_list == NULL)
+
+	if (g_free_tasks_list == NULL)	// Lấy 1 task rảnh từ free list (O(1))
  8001440:	4b23      	ldr	r3, [pc, #140]	; (80014d0 <SCH_Add_Task+0x9c>)
  8001442:	681b      	ldr	r3, [r3, #0]
  8001444:	2b00      	cmp	r3, #0
@@ -3002,7 +2993,6 @@ unsigned char SCH_Add_Task(void (*pFunction)(), unsigned int DELAY_MS, unsigned 
  800145e:	4a1c      	ldr	r2, [pc, #112]	; (80014d0 <SCH_Add_Task+0x9c>)
  8001460:	6013      	str	r3, [r2, #0]
 
-	// 2. Chuyển đổi MS sang TICKS
 	uint32_t DELAY_ticks = DELAY_MS / SCH_TICK_RATE_MS;
  8001462:	68bb      	ldr	r3, [r7, #8]
  8001464:	4a1c      	ldr	r2, [pc, #112]	; (80014d8 <SCH_Add_Task+0xa4>)
@@ -3016,7 +3006,6 @@ unsigned char SCH_Add_Task(void (*pFunction)(), unsigned int DELAY_MS, unsigned 
  8001476:	08db      	lsrs	r3, r3, #3
  8001478:	617b      	str	r3, [r7, #20]
 
-	// 3. Khởi tạo task
 	new_task->pTask = pFunction;
  800147a:	69fb      	ldr	r3, [r7, #28]
  800147c:	68fa      	ldr	r2, [r7, #12]
@@ -3034,10 +3023,7 @@ unsigned char SCH_Add_Task(void (*pFunction)(), unsigned int DELAY_MS, unsigned 
  800148e:	2200      	movs	r2, #0
  8001490:	615a      	str	r2, [r3, #20]
 
-	// 4. Thêm vào "Bánh xe" (O(1))
-	// (Lưu ý: DELAY_ticks phải nhỏ hơn WHEEL_SIZE (256)
-	// Nếu DELAY_ticks > 256, cần logic phức tạp hơn (thêm vòng lặp)
-	uint8_t expiration_index = (g_current_tick_index + DELAY_ticks) % WHEEL_SIZE;
+	uint8_t expiration_index = (g_current_tick_index + DELAY_ticks) % WHEEL_SIZE; // Nếu DELAY_ticks > 256, cần logic phức tạp hơn (thêm vòng lặp)
  8001492:	69bb      	ldr	r3, [r7, #24]
  8001494:	b2da      	uxtb	r2, r3
  8001496:	4b11      	ldr	r3, [pc, #68]	; (80014dc <SCH_Add_Task+0xa8>)
@@ -3057,8 +3043,7 @@ unsigned char SCH_Add_Task(void (*pFunction)(), unsigned int DELAY_MS, unsigned 
  80014ae:	69fa      	ldr	r2, [r7, #28]
  80014b0:	f841 2023 	str.w	r2, [r1, r3, lsl #2]
 
-	// Trả về ID (vị trí trong mảng g_task_pool)
-	return (new_task - g_task_pool);
+	return (new_task - g_task_pool); // Trả về ID (vị trí trong mảng g_task_pool)
  80014b4:	69fb      	ldr	r3, [r7, #28]
  80014b6:	4a0b      	ldr	r2, [pc, #44]	; (80014e4 <SCH_Add_Task+0xb0>)
  80014b8:	1a9b      	subs	r3, r3, r2
@@ -3083,7 +3068,6 @@ unsigned char SCH_Add_Task(void (*pFunction)(), unsigned int DELAY_MS, unsigned 
 
 080014ec <SCH_Dispatch_Tasks>:
 
-// Hàm Dispatch (O(n) - quét toàn bộ pool)
 void SCH_Dispatch_Tasks()
 {
  80014ec:	b580      	push	{r7, lr}
